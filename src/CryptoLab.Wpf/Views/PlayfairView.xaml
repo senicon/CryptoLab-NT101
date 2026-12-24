@@ -1,0 +1,41 @@
+<UserControl x:Class="CryptoLab.Wpf.Views.PlayfairView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:views="clr-namespace:CryptoLab.Wpf.Views">
+ <DockPanel>
+    <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="12,4" Margin="0,0,0,8">
+        <DockPanel>
+            <UniformGrid x:Name="Matrix" DockPanel.Dock="Right" Width="168" Height="168"
+                         Margin="16,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Ma trận khóa"/>
+            <StackPanel VerticalAlignment="Center">
+                <DockPanel Margin="0,0,0,10">
+                    <Button Content="Nạp ví dụ" Click="LoadExample" DockPanel.Dock="Right" Style="{StaticResource Soft}"/>
+                    <TextBlock Text="Thiết lập PlayFair" Style="{StaticResource Heading}"/>
+                </DockPanel>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,7,0">
+                        <TextBlock Text="Chế độ" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="Mode">
+                            <ComboBoxItem Content="5×5 (A-Z, I=J)"/>
+                            <ComboBoxItem Content="6×6 (A-Z, 0-9)"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="7,0,0,0">
+                        <TextBlock Text="Từ khóa" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="Keyword"/>
+                    </StackPanel>
+                </Grid>
+                <DockPanel>
+                    <TextBlock Text="Các cặp ký tự" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock Text="Chỉ dùng ký tự trong ma trận. Khi giải mã, ký tự đệm X hoặc Q được giữ lại."
+                               Style="{StaticResource Hint}" HorizontalAlignment="Right"/>
+                </DockPanel>
+                <TextBox x:Name="Pairs" IsReadOnly="True" FontWeight="Bold" Foreground="{StaticResource AmberText}"
+                         HorizontalScrollBarVisibility="Auto"/>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+    <views:OperationPanel x:Name="Panel"/>
+ </DockPanel>
+</UserControl>

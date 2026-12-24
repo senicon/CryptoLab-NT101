@@ -1,0 +1,64 @@
+<Window x:Class="CryptoLab.Wpf.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Ứng dụng Mã hóa — Nhóm 14 - NT101.R11" MinWidth="960" MinHeight="600"
+ Width="1080" Height="700" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI"
+ FontSize="13" Foreground="{StaticResource Ink}" Background="{StaticResource Canvas}"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+    <Style x:Key="Nav" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Label}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Tab" Background="Transparent" BorderBrush="Transparent"
+                            BorderThickness="0,0,0,2" Padding="15,2,15,0">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Tab" Property="Background" Value="#282C35"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Tab" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+ </Window.Resources>
+ <DockPanel Background="{StaticResource Canvas}">
+    <Border DockPanel.Dock="Top" Background="{StaticResource Chrome}" BorderBrush="{StaticResource Line}"
+            BorderThickness="0,0,0,1" Height="44" Padding="14,0">
+        <DockPanel>
+            <TextBlock VerticalAlignment="Center" Style="{StaticResource Heading}" Margin="0,0,24,0">Mã hóa dữ liệu<Run
+                Foreground="{StaticResource Muted}" FontWeight="Normal" Text=" / NT101.R11"/></TextBlock>
+            <Border DockPanel.Dock="Right" VerticalAlignment="Center" CornerRadius="3" Padding="9,3"
+                    Background="#252932" BorderBrush="{StaticResource ControlBorder}" BorderThickness="1">
+                <TextBlock Foreground="{StaticResource AmberText}" FontSize="12" Text="Nhóm 14 · NT101.R11"/>
+            </Border>
+            <StackPanel x:Name="Navigation" Orientation="Horizontal" RadioButton.Checked="Navigate">
+                <RadioButton Style="{StaticResource Nav}" Content="Tổng quan"/>
+                <RadioButton Style="{StaticResource Nav}" Content="PlayFair"/>
+                <RadioButton Style="{StaticResource Nav}" Content="RSA"/>
+                <RadioButton Style="{StaticResource Nav}" Content="DES"/>
+                <RadioButton Style="{StaticResource Nav}" Content="AES"/>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Height="24" Padding="14,0" Background="{StaticResource Chrome}"
+            BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+        <DockPanel TextElement.FontSize="11.5" TextElement.Foreground="{StaticResource Label}" VerticalAlignment="Center">
+            <TextBlock Text="Sẵn sàng"/>
+            <Border Background="{StaticResource ControlBorder}" Width="1" Margin="12,1"/>
+            <TextBlock x:Name="ActiveModule"/>
+            <TextBlock HorizontalAlignment="Right" Text="Nhóm 14 - NT101.R11 · An toàn mạng máy tính (UIT)"/>
+        </DockPanel>
+    </Border>
+    <ContentControl x:Name="Workspace" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Margin="14,10"/>
+ </DockPanel>
+</Window>
